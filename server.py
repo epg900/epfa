@@ -78,8 +78,7 @@ async def index(request: Request, credentials: Annotated[HTTPBasicCredentials, D
             lst = retlist(sh=True)
     else:
             lst = retlist()
-    return templates.TemplateResponse("index.html", {
-        "request": request,
+    return templates.TemplateResponse(request=request , name="index.html", context={        
         "path": "",
         "all_list": lst,
         "varlist": varlist,
@@ -222,13 +221,12 @@ async def dir_listing(path: str, request: Request, credentials: Annotated[HTTPBa
         else:
             lst = retlist(path)
 
-        return templates.TemplateResponse("index.html", {
-            "request": request,
-            "path": path,
-            "all_list": lst,
-            "varlist": varlist,
-            "delitem": delitem
-        })
+        return templates.TemplateResponse(request=request , name="index.html", context={        
+        "path": path,
+        "all_list": lst,
+        "varlist": varlist,
+        "delitem": delitem
+    })
     else:
         if os.path.exists(full_path):
             if delitem==1 :
